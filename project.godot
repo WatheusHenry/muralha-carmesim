@@ -4,14 +4,17 @@ config_version=5
 [application]
 
 config/name="Muralha Carmesim"
-config/description="Um mahjong roguelike em pixel art."
+config/description="Um roguelike de mahjong em pixel art 3D."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]
 
-Run="*res://scripts/run_state.gd"
-Tip="*res://scripts/tooltip.gd"
+Save="*res://scripts/autoload/save.gd"
+Run="*res://scripts/autoload/run_state.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
+Faces="*res://scripts/autoload/faces.gd"
+Tip="*res://scripts/autoload/tooltip.gd"
 
 [display]
 
@@ -19,18 +22,18 @@ window/size/viewport_width=640
 window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
 
 [gui]
 
-theme/default_font_antialiasing=0
-theme/default_font_hinting=0
-theme/default_font_subpixel_positioning=0
+theme/default_font_antialiasing=1
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
-environment/defaults/default_clear_color=Color(0.078, 0.039, 0.09, 1)
+environment/defaults/default_clear_color=Color(0.043, 0.11, 0.118, 1)
+anti_aliasing/quality/msaa_3d=0

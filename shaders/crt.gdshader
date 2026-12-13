@@ -2,10 +2,10 @@
 shader_type canvas_item;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
-uniform float curvature = 0.05;
-uniform float aberration = 0.0016;
-uniform float scan_strength = 0.10;
-uniform float vignette = 0.55;
+uniform float curvature = 0.03;
+uniform float aberration = 0.0009;
+uniform float scan_strength = 0.06;
+uniform float vignette = 0.45;
 uniform float flicker = 0.012;
 
 void fragment() {

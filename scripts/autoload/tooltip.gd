@@ -11,15 +11,15 @@ func _ready() -> void:
 	panel = PanelContainer.new()
 	panel.theme = Pal.theme()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_theme_stylebox_override("panel", Pal.box(Color(Pal.INK, 0.96), Pal.CREAM, 1, 5))
+	panel.add_theme_stylebox_override("panel", Pal.box(Color(Pal.INK, 0.97), Pal.CREAM, 1, 6, 3))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(v)
-	title = Pal.label("", 16, Pal.GOLD)
-	body = Pal.label("", 16, Pal.CREAM)
+	title = Pal.label("", Pal.F_MED, Pal.GOLD)
+	body = Pal.label("", Pal.F_BODY, Pal.TEXT)
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.custom_minimum_size.x = 140
+	body.custom_minimum_size.x = 150
 	v.add_child(title)
 	v.add_child(body)
 	panel.visible = false
@@ -47,9 +47,9 @@ func _process(_delta: float) -> void:
 func _follow() -> void:
 	var mp := panel.get_viewport().get_mouse_position()
 	var vs := panel.get_viewport().get_visible_rect().size
-	var pos := mp + Vector2(10, 12)
+	var pos := mp + Vector2(12, 14)
 	if pos.x + panel.size.x > vs.x:
-		pos.x = mp.x - panel.size.x - 6
+		pos.x = mp.x - panel.size.x - 8
 	if pos.y + panel.size.y > vs.y:
-		pos.y = mp.y - panel.size.y - 6
-	panel.position = pos.floor()
+		pos.y = mp.y - panel.size.y - 8
+	panel.position = pos.round()
